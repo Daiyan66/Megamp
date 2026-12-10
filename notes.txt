@@ -1,0 +1,48 @@
+Megamp Internship Technical Task — Implementation Notes
+========================================================
+
+1. What I Would Add With More Time
+----------------------------------
+- Automated Test Suite:
+  * Vitest unit tests covering pure state logic (summary counts, combined
+    search/status filtering, and allowed status transitions).
+  * Playwright end-to-end tests verifying DOM updates, empty states, and
+    button actions in a real browser.
+- Production Backend & Database (per proposal.pdf):
+  * Implement the Hono (TypeScript) REST API with Zod request/response
+    validation and Drizzle ORM connected to PostgreSQL.
+  * Manage all schema changes via version-controlled SQL migration files.
+  * Add Google Sign-In and server-enforced RBAC middleware.
+- Inspection Notes & Audit History:
+  * Prompt for an inspection finding or rejection reason when moving a claim
+    from Inspection to Approved/Rejected, stored in claim_status_history.
+  * Support photo attachments of defective battery labels/terminals.
+- Reporting, Filtering & Exports:
+  * Add Excel (.xlsx) and PDF export for filtered warranty claim reports.
+  * Add city/date-range filters, column sorting, and charts by battery model
+    or service region.
+- Reliability & CI/CD:
+  * Add GitHub Actions checks (lint, typecheck, tests) on every Pull Request
+    and Sentry error monitoring for API/UI failures.
+
+
+2. AI Tools Used & Verification Workflow
+----------------------------------------
+- Tools Used:
+  * Antigravity AI coding assistant (Gemini) used iteratively in small steps:
+    1) Locking schema fields and workflow state rules first.
+    2) Building index.html (data, pure logic functions, UI, event wiring).
+    3) Structuring proposal.pdf in HTML/CSS + SVG aligned to Megamp's stack.
+- How Output Was Verified & Refined:
+  * Tested index.html directly via file:// in headless Google Chrome to
+    confirm zero external dependencies and clean layout.
+  * Ran automated Node.js assertions against the extracted script logic to
+    verify initial counts (15 total), case-insensitive claimNo/serial search,
+    combined search + status filtering, invalid transition blocking
+    (e.g. New -> Approved), terminal state locking, and sample data reset.
+  * Audited the generated code to remove unused constants/markup, ensure
+    XSS-safe HTML escaping, and keep functions modular and readable.
+  * Verified proposal.pdf renders strictly on 1 page using PyMuPDF and visual
+    inspection.
+  * Used only synthetic sample data; no real company data or secrets were
+    shared with any AI tool.
